@@ -1,0 +1,8 @@
+# Your clips and everything made from them stay on your machine.
+/work/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.m4v
+*.avi

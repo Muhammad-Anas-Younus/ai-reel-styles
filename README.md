@@ -4,19 +4,30 @@ Video editing styles for coding agents. Pick a style, paste its prompt into your
 
 ## Styles
 
-| Style | What it looks like |
-| --- | --- |
+| Style                            | What it looks like                                                                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | [Signal](styles/signal/STYLE.md) | Black-and-white hook with one huge red word at a time, then colour with small captions, punch-ins and simple list or name cards |
+| [Lime](styles/lime/STYLE.md)     | Darker grade at 1.2x, one huge lime word per phrase behind your head or outlined below, blur transitions and gear clicks        |
 
 ## Use a style
 
 You need a coding agent that can run commands on your computer, such as Claude Code or Codex. A normal chat window will not work.
 
-Paste this into your agent:
+Paste the prompt for your style into your agent.
+
+**Signal**
 
 ```
 Set up the "Signal" video editing style for me.
-Clone <REPO_URL> into a new folder, then follow styles/signal/SETUP.md.
+Clone https://github.com/Muhammad-Anas-Younus/ai-reel-styles.git into a new folder, then follow styles/signal/SETUP.md.
+When setup is done, ask me for my clip.
+```
+
+**Lime**
+
+```
+Set up the "Lime" video editing style for me.
+Clone https://github.com/Muhammad-Anas-Younus/ai-reel-styles.git into a new folder, then follow styles/lime/SETUP.md.
 When setup is done, ask me for my clip.
 ```
 
@@ -27,11 +38,13 @@ What happens next:
 3. It shows you a storyboard. Ask for changes by beat number, or say "approved".
 4. It renders a draft, then the final 1080x1920 video.
 
-Editing runs on your computer. The first setup downloads about 1.5 GB and needs about 3 GB of free disk.
+Editing runs on your computer. The first setup downloads about 1.5 GB and needs about 3 GB of free disk (4 GB for Lime).
+
+Lime cuts you out of the background so words can sit behind your head. This is slow without a supported GPU: a 60 s clip can take 20-30 minutes on a laptop. It works best on medium and wide shots.
 
 ## Requirements
 
-Node.js 22.19+, FFmpeg, Git and `unzip`. See [SETUP.md](styles/signal/SETUP.md) for the exact commands.
+Node.js 22.19+, FFmpeg, Git and `unzip`. See your style's `SETUP.md` ([Signal](styles/signal/SETUP.md), [Lime](styles/lime/SETUP.md)) for the exact commands.
 
 The scripts have been tested on Linux (Fedora and Ubuntu 24.04). macOS and Windows (through WSL2) are untested.
 
@@ -40,12 +53,13 @@ The scripts have been tested on Linux (Fedora and Ubuntu 24.04). macOS and Windo
 The look lives in code and the judgement lives in instructions. The agent writes one small file, `edit.json`, that says which spoken words get which component. The scripts turn it into a video with [HyperFrames](https://github.com/heygen-com/hyperframes).
 
 ```
-core/                 shared by all styles: setup, prepare, storyboard, workflow
-styles/signal/
+core/                 shared by all styles: setup, prepare, cutout, storyboard, workflow
+styles/<name>/
   SETUP.md            what to install
   STYLE.md            when to use each component, and the edit.json format
+  style.json          speed, colour grade and whether a cutout is needed
   components/         how each component looks
   assets/             sounds
 ```
 
-To change the colours, edit the top of [signal.css](styles/signal/components/signal.css).
+To change the colours, edit the top of [signal.css](styles/signal/components/signal.css) or [lime.css](styles/lime/components/lime.css).

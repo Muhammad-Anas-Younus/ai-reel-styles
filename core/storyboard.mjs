@@ -10,7 +10,7 @@ const said = b => words.filter(w => w.start >= b.s - 0.05 && w.start < b.e - 0.0
 fs.writeFileSync(path.join(dir, 'storyboard.md'), ['| Beat | Start | End | Spoken words | Component | On-screen text |', '|---|---|---|---|---|---|',
   ...beats.map((b, i) => `| ${i + 1} | ${b.s.toFixed(2)} | ${b.e.toFixed(2)} | ${said(b)} | ${b.component} | ${b.shown} |`)].join('\n') + '\n');
 // one still per beat, two for the hook
-const shots = beats.flatMap((b, i) => (i === 0 ? [0.25, 0.85] : [0.6]).map(k => ({ n: i + 1, t: +(b.s + (b.e - b.s) * k).toFixed(2) })));
+const shots = beats.flatMap((b, i) => (b.still ? [b.still] : (i === 0 ? [0.25, 0.85] : [0.6]).map(k => b.s + (b.e - b.s) * k)).map(t => ({ n: i + 1, t: +t.toFixed(2) })));
 const stills = path.join(dir, 'stills'); fs.rmSync(stills, { recursive: true, force: true });
 hf(['snapshot', dir, '--at', shots.map(s => s.t).join(','), '--no-end', '--output', stills]);
 const files = fs.readdirSync(stills).filter(f => /^frame-.*\.png$/.test(f)).sort();
