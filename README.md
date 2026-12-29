@@ -8,6 +8,7 @@ Video editing styles for coding agents. Pick a style, paste its prompt into your
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | [Signal](styles/signal/STYLE.md) | Black-and-white hook with one huge red word at a time, then colour with small captions, punch-ins and simple list or name cards |
 | [Lime](styles/lime/STYLE.md)     | Darker grade at 1.2x, one huge lime word per phrase behind your head or outlined below, blur transitions and gear clicks        |
+| [Craft](styles/craft/STYLE.md)   | Paper collage: you as a cut-out sticker on changing paper scenes, letter tiles, stitched captions and torn-paper wipes          |
 
 ## Use a style
 
@@ -31,6 +32,14 @@ Clone https://github.com/Muhammad-Anas-Younus/ai-reel-styles.git into a new fold
 When setup is done, ask me for my clip.
 ```
 
+**Craft**
+
+```
+Set up the "Craft" video editing style for me.
+Clone https://github.com/Muhammad-Anas-Younus/ai-reel-styles.git into a new folder, then follow styles/craft/SETUP.md.
+When setup is done, ask me for my clip.
+```
+
 What happens next:
 
 1. The agent installs what is missing. You may have to approve commands or run a `sudo` command yourself.
@@ -38,13 +47,15 @@ What happens next:
 3. It shows you a storyboard. Ask for changes by beat number, or say "approved".
 4. It renders a draft, then the final 1080x1920 video.
 
-Editing runs on your computer. The first setup downloads about 1.5 GB and needs about 3 GB of free disk (4 GB for Lime).
+Editing runs on your computer. The first setup downloads about 1.5 GB and needs about 3 GB of free disk (4 GB for Lime and Craft).
 
 Lime cuts you out of the background so words can sit behind your head. This is slow without a supported GPU: a 60 s clip can take 20-30 minutes on a laptop. It works best on medium and wide shots.
 
+Craft cuts you out of every frame: about 15 minutes for a 30 s clip on a laptop. It works best with one speaker in a steady medium shot.
+
 ## Requirements
 
-Node.js 22.19+, FFmpeg, Git and `unzip`. See your style's `SETUP.md` ([Signal](styles/signal/SETUP.md), [Lime](styles/lime/SETUP.md)) for the exact commands.
+Node.js 22.19+, FFmpeg, Git and `unzip`. See your style's `SETUP.md` ([Signal](styles/signal/SETUP.md), [Lime](styles/lime/SETUP.md), [Craft](styles/craft/SETUP.md)) for the exact commands.
 
 The scripts have been tested on Linux (Fedora and Ubuntu 24.04). macOS and Windows (through WSL2) are untested.
 
@@ -62,4 +73,4 @@ styles/<name>/
   assets/             sounds
 ```
 
-To change the colours, edit the top of [signal.css](styles/signal/components/signal.css) or [lime.css](styles/lime/components/lime.css).
+To change the colours, edit the top of [signal.css](styles/signal/components/signal.css) or [lime.css](styles/lime/components/lime.css). Craft's colours are in [scenes.mjs](styles/craft/components/scenes.mjs).
