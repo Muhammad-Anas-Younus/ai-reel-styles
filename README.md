@@ -9,6 +9,10 @@ Video editing styles for coding agents. Pick a style, paste its prompt into your
 | [Signal](styles/signal/STYLE.md) | Black-and-white hook with one huge red word at a time, then colour with small captions, punch-ins and simple list or name cards |
 | [Lime](styles/lime/STYLE.md)     | Darker grade at 1.2x, one huge lime word per phrase behind your head or outlined below, blur transitions and gear clicks        |
 | [Craft](styles/craft/STYLE.md)   | Paper collage: you as a cut-out sticker on changing paper scenes, letter tiles, stitched captions and torn-paper wipes          |
+| [Editorial](styles/editorial/STYLE.md) | Quiet serif captions under a small section header, a slow push, a soft warm grade and a paper quote card                        |
+| [Highlighter](styles/highlighter/STYLE.md) | Clean and bright: captions on white strips, key lines swiped in yellow marker, hard cuts between two framings                   |
+| [Sticker Pop](styles/sticker-pop/STYLE.md) | Loud and saturated: outlined capitals that bounce in word by word, wobbling stickers with pops and punch-ins                    |
+| [Spotlight](styles/spotlight/STYLE.md) | Black and white with one swaying light, film grain, spaced capitals and a blackout with a thud for the big line                 |
 
 ## Use a style
 
@@ -40,6 +44,38 @@ Clone https://github.com/Muhammad-Anas-Younus/ai-reel-styles.git into a new fold
 When setup is done, ask me for my clip.
 ```
 
+**Editorial**
+
+```
+Set up the "Editorial" video editing style for me.
+Clone https://github.com/Muhammad-Anas-Younus/ai-reel-styles.git into a new folder, then follow styles/editorial/SETUP.md.
+When setup is done, ask me for my clip.
+```
+
+**Highlighter**
+
+```
+Set up the "Highlighter" video editing style for me.
+Clone https://github.com/Muhammad-Anas-Younus/ai-reel-styles.git into a new folder, then follow styles/highlighter/SETUP.md.
+When setup is done, ask me for my clip.
+```
+
+**Sticker Pop**
+
+```
+Set up the "Sticker Pop" video editing style for me.
+Clone https://github.com/Muhammad-Anas-Younus/ai-reel-styles.git into a new folder, then follow styles/sticker-pop/SETUP.md.
+When setup is done, ask me for my clip.
+```
+
+**Spotlight**
+
+```
+Set up the "Spotlight" video editing style for me.
+Clone https://github.com/Muhammad-Anas-Younus/ai-reel-styles.git into a new folder, then follow styles/spotlight/SETUP.md.
+When setup is done, ask me for my clip.
+```
+
 What happens next:
 
 1. The agent installs what is missing. You may have to approve commands or run a `sudo` command yourself.
@@ -55,7 +91,7 @@ Craft cuts you out of every frame: about 15 minutes for a 30 s clip on a laptop.
 
 ## Requirements
 
-Node.js 22.19+, FFmpeg, Git and `unzip`. See your style's `SETUP.md` ([Signal](styles/signal/SETUP.md), [Lime](styles/lime/SETUP.md), [Craft](styles/craft/SETUP.md)) for the exact commands.
+Node.js 22.19+, FFmpeg, Git and `unzip`. See your style's `SETUP.md` for the exact commands.
 
 The scripts have been tested on Linux (Fedora and Ubuntu 24.04). macOS and Windows (through WSL2) are untested.
 
@@ -64,7 +100,7 @@ The scripts have been tested on Linux (Fedora and Ubuntu 24.04). macOS and Windo
 The look lives in code and the judgement lives in instructions. The agent writes one small file, `edit.json`, that says which spoken words get which component. The scripts turn it into a video with [HyperFrames](https://github.com/heygen-com/hyperframes).
 
 ```
-core/                 shared by all styles: setup, prepare, cutout, storyboard, workflow
+core/                 shared by all styles: setup, prepare, cutout, storyboard, build helpers, workflow
 styles/<name>/
   SETUP.md            what to install
   STYLE.md            when to use each component, and the edit.json format
@@ -73,4 +109,4 @@ styles/<name>/
   assets/             sounds
 ```
 
-To change the colours, edit the top of [signal.css](styles/signal/components/signal.css) or [lime.css](styles/lime/components/lime.css). Craft's colours are in [scenes.mjs](styles/craft/components/scenes.mjs).
+To change the colours, edit the top of [signal.css](styles/signal/components/signal.css) or [lime.css](styles/lime/components/lime.css). Craft's colours are in [scenes.mjs](styles/craft/components/scenes.mjs). The other styles keep theirs at the top of the CSS file in `components/`.

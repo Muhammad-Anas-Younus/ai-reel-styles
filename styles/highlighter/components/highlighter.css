@@ -1,0 +1,6 @@
+:root{--mark:#FFE234;--ink:#111111;--paper:#FFFFFF}
+@font-face{font-family:MarkSans;font-weight:100 900;src:url(assets/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:MarkSans;font-weight:100 900;src:url(assets/archivo-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}
+.stack{position:absolute;left:0;width:1080px;bottom:400px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.line{display:flex;gap:22px;white-space:nowrap;padding:14px 30px;font:800 84px/1.15 MarkSans;color:var(--ink);box-shadow:0 8px 22px rgba(0,0,0,.22);background:linear-gradient(var(--mark),var(--mark)) left/0% 100% no-repeat,var(--paper)}
+.line i{font-style:normal}

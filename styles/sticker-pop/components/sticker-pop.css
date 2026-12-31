@@ -1,0 +1,10 @@
+:root{--line:#111111;--text:#FFFFFF;--yellow:#FFD60A;--blue:#4361EE;--red:#E5383B}
+@font-face{font-family:PopDisplay;src:url(assets/anton.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:PopDisplay;src:url(assets/anton-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}
+.cap{position:absolute;left:60px;width:960px;bottom:390px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;gap:0 30px;font:400 150px/1.14 PopDisplay;text-transform:uppercase;color:var(--text)}
+.cap i{font-style:normal;display:inline-block;-webkit-text-stroke:26px var(--line);paint-order:stroke fill}
+.cap i.hot{color:var(--yellow)}
+.st{position:absolute;display:flex;align-items:center;justify-content:center;font-family:PopDisplay;text-transform:uppercase;border:16px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.25);white-space:nowrap}
+.st.burst{left:70px;top:230px;width:320px;height:320px;border-radius:50%;background:var(--yellow);color:var(--line)}
+.st.square{right:70px;top:430px;width:240px;height:240px;border-radius:30%;background:var(--blue);color:#fff;font-size:130px}
+.st.tag{right:120px;top:190px;padding:14px 36px;background:var(--red);color:#fff;font-size:88px;line-height:1.2}
